@@ -72,7 +72,7 @@
       </div>
 
       <div style="margin-top:14px; animation:heroLine 0.9s cubic-bezier(0.2,0.6,0.2,1) 0.85s both;">
-        <div style="font-size:10px; letter-spacing:1.5px; text-transform:uppercase; opacity:0.5; margin-bottom:8px;">Campeonatos em disputa</div>
+        <div style="font-size:10px; letter-spacing:1.5px; text-transform:uppercase; opacity:0.5; margin-bottom:8px;">Campeonatos 2026</div>
         <div style="display:flex; flex-direction:column; gap:8px; max-width:260px;">
           <sc-for list="{{ standings }}" as="s" hint-placeholder-count="2">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid rgba(244,242,240,0.12); padding-top:8px;">
@@ -570,8 +570,13 @@ const RESULTS_BASE = [
   },
   {
     etapa: 3, month: '11/2026', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Cadete',
-    result: 'P1', obs: '',
+    result: 'P1', obs: 'Campeão da Copa Fortaleza de Kart 2026',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1']],
+    photos: []
+  },
+  {
+    month: '11/2026', type: 'milestone', title: 'Campeão do Campeonato',
+    champ: 'Copa Fortaleza de Kart (CFK)', local: 'Temporada 2026',
     photos: []
   }
 ];
@@ -593,11 +598,11 @@ const MEDIA_CITATIONS = [
 
 const CURRENT_STANDINGS = [
   { champ: 'Cearense 2026', result: 'P1' },
-  { champ: 'Copa Fortaleza 2026', result: 'P1' }
+  { champ: 'Copa Fortaleza 2026', result: 'Campeão', color: '#FFD700' }
 ];
 
 function getStandings() {
-  return CURRENT_STANDINGS.map((s) => ({ ...s, color: trophyColorFor(s.result) || '#f4f2f0' }));
+  return CURRENT_STANDINGS.map((s) => ({ ...s, color: s.color || trophyColorFor(s.result) || '#f4f2f0' }));
 }
 
 function getTotals() {
@@ -806,8 +811,9 @@ class Component extends DCLogic {
     const dot = (id) => (a === id ? accent : INACTIVE);
     const scale = (id) => (a === id ? 'scale(1.6)' : 'scale(1)');
     const allResults = buildResults(accent);
-    const featured = allResults[0];
-    const rest = allResults.slice(1);
+    const featuredIdx = Math.max(0, allResults.findIndex((r) => r.isRace)); // destaque é sempre a última etapa, nunca um marco
+    const featured = allResults[featuredIdx];
+    const rest = allResults.filter((_, i) => i !== featuredIdx);
     const totals = getTotals();
     return {
       standings: getStandings(),
