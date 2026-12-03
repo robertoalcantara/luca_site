@@ -137,7 +137,7 @@
                 Campeão do Campeonato
               </div>
             </sc-if>
-            <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; opacity:0.5; font-weight:700; margin-bottom:8px;">Último resultado &nbsp;·&nbsp; {{ featured.monthAbbr }} {{ featured.year }}</div>
+            <div style="font-size:11px; letter-spacing:2px; text-transform:uppercase; opacity:0.5; font-weight:700; margin-bottom:8px;">Último resultado &nbsp;·&nbsp; <sc-if value="{{ featured.hasEtapa }}" hint-placeholder-val="{{ true }}">{{ featured.etapaLabel }} &nbsp;·&nbsp; </sc-if>{{ featured.monthAbbr }} {{ featured.year }}</div>
             <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:6px;">
               <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:24px; text-transform:uppercase;">{{ featured.champ }}</div>
               <div style="display:flex; align-items:center; gap:7px;">
@@ -210,7 +210,7 @@
                       <div style="width:11px; height:11px; border-radius:50%; background:{{ r.dotBg }}; flex:0 0 11px;"></div>
                       <div style="flex:1; min-width:0;">
                         <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                          <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:14px; text-transform:uppercase; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">{{ r.champ }}</div>
+                          <div title="{{ r.champ }}" style="font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:14px; line-height:1.15; text-transform:uppercase; overflow-wrap:anywhere; min-width:0;">{{ r.champShort }}</div>
                           <sc-if value="{{ r.isChampion }}" hint-placeholder-val="{{ false }}">
                             <span style="display:inline-flex; align-items:center; gap:4px; background:linear-gradient(135deg, #FFD700, #C9A227); color:#141415; border-radius:{{ badgeRadius }}; padding:2px 8px; font-size:9px; font-weight:800; letter-spacing:0.5px; text-transform:uppercase; white-space:nowrap;">
                               <svg viewBox="0 0 24 24" width="10" height="10" fill="#141415"><path d="{{ trophyPath }}"></path></svg>
@@ -272,7 +272,7 @@
                 </div>
               </sc-if>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                <div style="font-size:11px; letter-spacing:1px; opacity:0.45; text-transform:uppercase;">{{ r.monthAbbr }} {{ r.year }}</div>
+                <div style="font-size:11px; letter-spacing:1px; opacity:0.45; text-transform:uppercase;"><sc-if value="{{ r.hasEtapa }}" hint-placeholder-val="{{ true }}">{{ r.etapaLabel }} &nbsp;·&nbsp; </sc-if>{{ r.monthAbbr }} {{ r.year }}</div>
                 <div style="display:flex; align-items:center; gap:6px;">
                   <div style="font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:22px; color:{{ r.resultColor }};">{{ r.resultLabel }}</div>
                   <sc-if value="{{ r.hasTrophy }}" hint-placeholder-val="{{ false }}">
@@ -458,37 +458,37 @@ function trophyColorFor(result) {
 
 const RESULTS_BASE = [
   {
-    month: '03/2025', champ: 'Campeonato Paraibano', local: 'Kartódromo Internacional Paladino, Conde, PB', category: 'Mirim/Cadete',
+    etapa: 1, month: '03/2025', champ: 'Campeonato Paraibano', local: 'Kartódromo Internacional Paladino, Conde, PB', category: 'Mirim/Cadete',
     result: '5º', obs: '',
     badgesRaw: [['Qualy', 'P2'], ['Corrida 1', 'P1'], ['Corrida 2', 'DNF - Problema na corrente']],
     photos: []
   },
   {
-    month: '04/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
+    etapa: 1, month: '04/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
     result: 'P1', obs: '',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1']],
     photos: []
   },
   {
-    month: '05/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
+    etapa: 2, month: '05/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
     result: 'P1', obs: '',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1']],
     photos: []
   },
   {
-    month: '09/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
+    etapa: 3, month: '09/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
     result: 'P1', obs: '',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1']],
     photos: []
   },
   {
-    month: '10/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
+    etapa: 4, month: '10/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
     result: 'P1', obs: '',
     badgesRaw: [['Corrida 1', 'P1'], ['Corrida 2', 'P1']],
     photos: [{ bg: "url('assets/cfk-outubro25-1.jpeg')" }, { bg: "url('assets/cfk-outubro25-2.jpeg')" }]
   },
   {
-    month: '12/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
+    etapa: 5, month: '12/2025', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Mirim/Cadete',
     result: 'P2', obs: '',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P2']],
     photos: [{ bg: "url('assets/cfk-ultima-etapa-2025.jpeg')" }]
@@ -499,19 +499,19 @@ const RESULTS_BASE = [
     photos: [{ bg: "url('assets/cfk-ultima-etapa-2025.jpeg')" }]
   },
   {
-    month: '03/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
+    etapa: 1, month: '03/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
     result: 'P2', obs: 'Corrida 3 vale pontos do campeonato',
     badgesRaw: [['Qualy', 'P2'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1'], ['Corrida 3', 'P2']],
     photos: []
   },
   {
-    month: '04/2026', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Cadete',
+    etapa: 1, month: '04/2026', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Cadete',
     result: 'P1', obs: '',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1'], ['Corrida 3', 'P1']],
     photos: [{ bg: "url('assets/cfk-etapa1-2026.jpeg')" }]
   },
   {
-    month: '05/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
+    etapa: 2, month: '05/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
     result: 'P1', obs: 'Corrida 3 vale pontos do campeonato',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P2'], ['Corrida 3', 'P1']],
     photos: [
@@ -526,19 +526,19 @@ const RESULTS_BASE = [
     ]
   },
   {
-    month: '05/2026', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Cadete',
+    etapa: 2, month: '05/2026', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Cadete',
     result: 'P3', obs: '',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'DNF - Problema na corrente'], ['Corrida 2', 'P1'], ['Corrida 3', 'P1']],
     photos: [{ bg: "url('assets/cfk-2026-etapa2.jpeg')" }]
   },
   {
-    month: '06/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
+    etapa: 3, month: '06/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
     result: 'P1', obs: 'Corrida 3 vale pontos do campeonato',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P5 - Problema na corrente'], ['Corrida 2', 'P1'], ['Corrida 3', 'P1']],
     photos: [{ bg: "url('assets/podium-1.jpeg')" }, { bg: "url('assets/cearense-etapa3.jpeg')" }]
   },
   {
-    month: '09/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
+    etapa: 4, month: '09/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
     result: 'P1', obs: 'Corrida 3 vale pontos do campeonato',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1'], ['Corrida 3', 'P1']],
     photos: [
@@ -550,7 +550,7 @@ const RESULTS_BASE = [
     ]
   },
   {
-    month: '10/2026', day: 10, champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
+    etapa: 5, month: '10/2026', day: 10, champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
     result: 'P1', obs: 'Corrida 3 vale pontos do campeonato',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1'], ['Corrida 3', 'P1']],
     photos: [
@@ -563,13 +563,13 @@ const RESULTS_BASE = [
     ]
   },
   {
-    month: '10/2026', day: 17, champ: 'Campeonato Paraibano', local: 'Kartódromo Internacional Paladino, Conde, PB', category: 'Cadete',
+    etapa: 5, month: '10/2026', day: 17, champ: 'Campeonato Paraibano', local: 'Kartódromo Internacional Paladino, Conde, PB', category: 'Cadete',
     result: 'P3', obs: 'Motor com problemas no quali, troca do motor, penalizado',
     badgesRaw: [['Qualy', 'P13'], ['Corrida 1', 'P4'], ['Corrida 2', 'P4'], ['Corrida 3', 'P3']],
     photos: [{ bg: "url('assets/paraibano-2026-etapa5-1.jpg')" }]
   },
   {
-    month: '11/2026', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Cadete',
+    etapa: 3, month: '11/2026', champ: 'Copa Fortaleza de Kart', local: 'Kartódromo Marcelino, Morada Nova, CE', category: 'Cadete',
     result: 'P1', obs: '',
     badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1']],
     photos: []
@@ -618,6 +618,21 @@ function getTotals() {
   return { totalRaces, countP1, countP2, countP3, countPole, totalQualy };
 }
 
+const CHAMP_SHORT = {
+  'Campeonato Cearense de Kart': 'Cearense',
+  'Copa Fortaleza de Kart': 'Copa Fortaleza',
+  'Campeonato Paraibano': 'Paraibano'
+};
+
+function etapaLabel(r) {
+  return r.etapa ? r.etapa + 'ª Etapa' : '';
+}
+
+function champShortLabel(r) {
+  const short = CHAMP_SHORT[r.champ] || r.champ;
+  return r.etapa ? etapaLabel(r) + ' ' + short : short;
+}
+
 function buildResults(accent) {
   const list = RESULTS_BASE.map((r, i) => {
     const [mm, yy] = r.month.split('/').map(Number);
@@ -660,6 +675,9 @@ function buildResults(accent) {
       dotBg: /^P1\b/.test(r.result) ? accent : '#f4f2f0',
       dotRing: /^P1\b/.test(r.result) ? hexToRgba(accent, 0.35) : 'rgba(244,242,240,0.2)',
       badges: r.badgesRaw.map(([label, value]) => badge(label, value, accent)),
+      etapaLabel: etapaLabel(r),
+      hasEtapa: !!r.etapa,
+      champShort: champShortLabel(r),
       sortKey: baseSort
     };
   });
