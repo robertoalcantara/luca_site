@@ -113,7 +113,7 @@
           <p style="margin:0;">Luca começou a correr de kart aos 7 anos. Na época, o Ceará vivia um vazio no esporte: o Kartódromo do Eusébio, principal palco do estado, tinha fechado alguns anos atrás, e não existia categoria Mirim em atividade por aqui.</p>
           <p style="margin:0;">Não tinha pista, não tinha categoria — mas tinha vontade. Enquanto não dava para ir a pistas maiores, o treino era no Kart Mônaco, uma pista menor, mas importantíssima para o desenvolvimento: foram literalmente milhares de voltas só no primeiro ano de acesso ao kart. Em 2024, a família foi uma vez ao Kartódromo Internacional Paladino, em Conde, na Paraíba, com um kart alugado, só para testar: ver se Luca levava jeito em um kartódromo profissional. O resultado foi bom o suficiente para decidirem ir além — e em 2025 o Luca disputou duas etapas por lá.</p>
           <p style="margin:0;">No ano passado, o kart cearense começou a respirar de novo, com a volta da Copa Fortaleza de Kart no Kartódromo Marcelino, em Morada Nova. Neste ano, o movimento engrenou de vez: o Campeonato Cearense de Kart voltou a ser disputado, agora no KartClube Premium, em Caucaia.</p>
-          <p style="margin:0; color:#f4f2f0; font-weight:600;">Hoje Luca não precisa mais atravessar estado para competir — e lidera dois campeonatos ao mesmo tempo, em casa. Essa é a história por trás do número 30.</p>
+          <p style="margin:0; color:#f4f2f0; font-weight:600;">Hoje Luca não precisa mais atravessar estado para competir — e em 2026 foi campeão dos dois campeonatos que disputou em casa: o Cearense e a Copa Fortaleza. Essa é a história por trás do número 30.</p>
         </div>
       </div>
       <div data-stagger="" style="opacity:0; transform:translateY(20px); transition:opacity 0.7s cubic-bezier(0.2,0.6,0.2,1), transform 0.7s cubic-bezier(0.2,0.6,0.2,1); transition-delay:0.3s; flex:1 1 320px; min-width:260px;">
@@ -130,7 +130,8 @@
 
       <sc-if value="{{ isTimelineLayout }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex; flex-direction:column; gap:26px;">
-          <div style="position:relative; background:linear-gradient(135deg, rgba(229,35,27,0.09), rgba(244,242,240,0.03)); border:1px solid {{ featured.dotRing }}; border-radius:{{ radius }}; padding:28px 30px;">
+          <div style="position:relative; display:flex; gap:28px; flex-wrap:wrap; align-items:stretch; background:linear-gradient(135deg, rgba(229,35,27,0.09), rgba(244,242,240,0.03)); border:1px solid {{ featured.dotRing }}; border-radius:{{ radius }}; padding:28px 30px;">
+           <div style="flex:1 1 320px; min-width:0;">
             <sc-if value="{{ featured.isChampion }}" hint-placeholder-val="{{ false }}">
               <div style="display:inline-flex; align-items:center; gap:7px; background:linear-gradient(135deg, #FFD700, #C9A227); color:#141415; border-radius:{{ badgeRadius }}; padding:5px 13px; font-size:11px; font-weight:800; letter-spacing:1px; text-transform:uppercase; margin-bottom:12px;">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="#141415"><path d="{{ trophyPath }}"></path></svg>
@@ -171,6 +172,10 @@
                   </sc-for>
                 </div>
               </div>
+            </sc-if>
+           </div>
+            <sc-if value="{{ featured.hasCover }}" hint-placeholder-val="{{ false }}">
+              <div onclick="{{ openLightbox }}" data-src="{{ featured.cover }}" title="Ampliar" style="flex:0 1 250px; width:250px; max-width:100%; aspect-ratio:656/1200; margin:0 auto; border-radius:{{ radius }}; cursor:pointer; background-image:{{ featured.cover }}; background-size:cover; background-position:center; border:1px solid rgba(255,215,0,0.45); box-shadow:0 18px 50px rgba(255,215,0,0.12);"></div>
             </sc-if>
           </div>
 
@@ -320,16 +325,23 @@
     <h2 data-stagger="" style="opacity:0; transform:translateY(20px); transition:opacity 0.7s cubic-bezier(0.2,0.6,0.2,1), transform 0.7s cubic-bezier(0.2,0.6,0.2,1); transition-delay:0.1s; font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:clamp(30px,4vw,52px); line-height:1.05; margin:0 0 50px; text-transform:uppercase;">Direto da pista</h2>
 
     <div style="display:grid; grid-template-columns:repeat(6,1fr); grid-auto-rows:180px; gap:16px;">
-      <img src="assets/cearense-etapa5-1.jpg" alt="Pódio da Cadete na 5ª etapa do Cearense" style="grid-column:span 3; grid-row:span 2; width:100%; height:100%; object-fit:cover; border-radius:{{ radius }}; transition:transform 0.5s ease;">
-      <img src="assets/cearense-etapa5-2.jpg" alt="Luca Dias liderando o grupo em uma curva" style="grid-column:span 3; grid-row:span 2; width:100%; height:100%; object-fit:cover; object-position:50% 62%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
-      <img src="assets/cearense-etapa5-3.jpg" alt="Luca Dias no kart nº 30" style="grid-column:span 2; grid-row:span 1; width:100%; height:100%; object-fit:cover; object-position:50% 45%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
-      <img src="assets/cearense-etapa5-4.jpg" alt="Luca Dias de capacete" style="grid-column:span 2; grid-row:span 1; width:100%; height:100%; object-fit:cover; object-position:50% 39%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
-      <img src="assets/cearense-etapa5-6.jpg" alt="Luca Dias em entrevista após a corrida" style="grid-column:span 2; grid-row:span 1; width:100%; height:100%; object-fit:cover; object-position:50% 40%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
+      <img src="assets/cearense-2026-campeao.jpg" alt="Luca Dias, campeão cearense de kart 2026, com o troféu e a bandeira da Maple Bear" style="grid-column:span 2; grid-row:span 2; width:100%; height:100%; object-fit:cover; object-position:50% 30%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
+      <img src="assets/cearense-etapa6-1.jpg" alt="Luca Dias recebe a bandeirada na 6ª etapa do Cearense" style="grid-column:span 2; grid-row:span 2; width:100%; height:100%; object-fit:cover; object-position:50% 55%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
+      <img src="assets/cearense-etapa6-2.jpg" alt="Luca Dias ergue o troféu de 1º lugar da 6ª etapa" style="grid-column:span 2; grid-row:span 2; width:100%; height:100%; object-fit:cover; object-position:50% 35%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
+      <img src="assets/cearense-etapa6-3.jpg" alt="Luca Dias lidera a largada com o kart nº 30" style="grid-column:span 2; grid-row:span 1; width:100%; height:100%; object-fit:cover; object-position:50% 52%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
+      <img src="assets/cearense-etapa6-4.jpg" alt="Luca Dias de capacete antes da corrida" style="grid-column:span 2; grid-row:span 1; width:100%; height:100%; object-fit:cover; object-position:50% 35%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
+      <img src="assets/cearense-etapa6-5.jpg" alt="Luca Dias em entrevista após a corrida" style="grid-column:span 2; grid-row:span 1; width:100%; height:100%; object-fit:cover; object-position:50% 30%; border-radius:{{ radius }}; transition:transform 0.5s ease;">
     </div>
 
     <div style="margin-top:32px;">
       <div style="font-size:10px; letter-spacing:2px; text-transform:uppercase; color:rgba(244,242,240,0.5); font-weight:700; margin-bottom:12px;">Fotos anteriores</div>
       <div style="display:flex; flex-wrap:wrap; gap:10px;">
+        <img src="assets/cearense-etapa6-6.jpg" alt="Foto anterior: abraço entre pilotos" style="width:132px; height:88px; object-fit:cover; object-position:50% 35%; border-radius:6px; transition:transform 0.5s ease;">
+        <img src="assets/cearense-etapa6-7.jpg" alt="Foto anterior: conversa com o chefe de equipe no grid" style="width:132px; height:88px; object-fit:cover; object-position:50% 55%; border-radius:6px; transition:transform 0.5s ease;">
+        <img src="assets/cearense-etapa6-8.jpg" alt="Foto anterior: Luca com o troféu e a bandeira da Maple Bear" style="width:132px; height:88px; object-fit:cover; object-position:50% 30%; border-radius:6px; transition:transform 0.5s ease;">
+        <img src="assets/cearense-etapa5-1.jpg" alt="Foto anterior: pódio da 5ª etapa do Cearense" style="width:132px; height:88px; object-fit:cover; object-position:50% 50%; border-radius:6px; transition:transform 0.5s ease;">
+        <img src="assets/cearense-etapa5-2.jpg" alt="Foto anterior: Luca liderando o grupo" style="width:132px; height:88px; object-fit:cover; object-position:50% 62%; border-radius:6px; transition:transform 0.5s ease;">
+        <img src="assets/cearense-etapa5-4.jpg" alt="Foto anterior: Luca de capacete" style="width:132px; height:88px; object-fit:cover; object-position:50% 39%; border-radius:6px; transition:transform 0.5s ease;">
         <img src="assets/action-1.jpeg" alt="Foto anterior: Luca Dias em ação" style="width:132px; height:88px; object-fit:cover; border-radius:6px; transition:transform 0.5s ease;">
         <img src="assets/portrait-1.jpeg" alt="Foto anterior: retrato de Luca Dias" style="width:132px; height:88px; object-fit:cover; border-radius:6px; transition:transform 0.5s ease;">
         <img src="assets/podium-2.jpeg" alt="Foto anterior: pódio" style="width:132px; height:88px; object-fit:cover; border-radius:6px; transition:transform 0.5s ease;">
@@ -578,6 +590,28 @@ const RESULTS_BASE = [
     month: '11/2026', type: 'milestone', title: 'Campeão do Campeonato',
     champ: 'Copa Fortaleza de Kart (CFK)', local: 'Temporada 2026',
     photos: []
+  },
+  {
+    etapa: 6, month: '12/2026', champ: 'Campeonato Cearense de Kart', local: 'KartClube Premium, Caucaia, CE', category: 'Cadete',
+    result: 'P1', obs: 'Campeão do Campeonato Cearense de Kart 2026',
+    badgesRaw: [['Qualy', 'P1'], ['Corrida 1', 'P1'], ['Corrida 2', 'P1'], ['Corrida 3', 'P1']],
+    cover: "url('assets/cearense-2026-campeao.jpg')", // foto em destaque no card do último resultado
+    photos: [
+      { bg: "url('assets/cearense-2026-campeao.jpg')" },
+      { bg: "url('assets/cearense-etapa6-1.jpg')" },
+      { bg: "url('assets/cearense-etapa6-2.jpg')" },
+      { bg: "url('assets/cearense-etapa6-3.jpg')" },
+      { bg: "url('assets/cearense-etapa6-4.jpg')" },
+      { bg: "url('assets/cearense-etapa6-5.jpg')" },
+      { bg: "url('assets/cearense-etapa6-6.jpg')" },
+      { bg: "url('assets/cearense-etapa6-7.jpg')" },
+      { bg: "url('assets/cearense-etapa6-8.jpg')" }
+    ]
+  },
+  {
+    month: '12/2026', type: 'milestone', title: 'Campeão do Campeonato',
+    champ: 'Campeonato Cearense de Kart', local: 'Temporada 2026',
+    photos: [{ bg: "url('assets/cearense-2026-campeao.jpg')" }]
   }
 ];
 
@@ -597,7 +631,7 @@ const MEDIA_CITATIONS = [
 ];
 
 const CURRENT_STANDINGS = [
-  { champ: 'Cearense 2026', result: 'P1' },
+  { champ: 'Cearense 2026', result: 'Campeão', color: '#FFD700' },
   { champ: 'Copa Fortaleza 2026', result: 'Campeão', color: '#FFD700' }
 ];
 
@@ -666,6 +700,7 @@ function buildResults(accent) {
       isMilestone: false,
       isRace: true,
       resultLabel: r.result,
+      hasCover: !!r.cover,
       resultColor: /^P1\b/.test(r.result) ? accent : '#f4f2f0',
       hasPhotos: r.photos.length > 0,
       hasManyPhotos,
